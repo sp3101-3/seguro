@@ -2,5 +2,61 @@
 title: "Seguro Popular"
 author: "Avinesh Saravana"
 format: html
+execute:
+  echo: false
 ---
+The topic is Seguro popular enrollment effect on Mexican households health expenditure. Our data is from a survey where we provide this enrollment, we want to know difference in expenditure between enrolled and non enrolled. One weakness could be that the fact the survey is in poorer region means there could be inherent different causal effect of Seguro popular on their expenditures.
+```{r}
+#| message: false
+library(tidyverse)
+library(primer.data)
+library(tidymodels)
+library(broom)
+sps
+```
 
+```{r}
+#| cache: true
+x <- sps |>
+  select(treatment, t2_health_exp_3m, age, sex, education) |>
+  drop_na() |>
+  mutate(
+    treatment = factor(
+      case_when(
+        treatment == 0 ~ "Not enrolled",
+        treatment == 1 ~ "Enrolled",
+        TRUE ~ NA_character_
+      ),
+      levels = c("Not enrolled", "Enrolled")
+    )
+  )
+
+head(x)
+```
+
+```{r}
+x |>
+  mutate(y = pmin(t2_health_exp_3m, 5000)) |>
+  ggplot(aes(x = treatment, y = y)) +
+  geom_jitter(width = 0.1, alpha = 0.5) +
+  stat_summary(fun = mean, geom = "point", color = "red", size = 3) +
+  labs(
+    x = "Treatment",
+    y = "Health expenditure (pesos, capped at 5000)"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+x |> count(treatment)
+```
+
+```{r}
+linear_reg(engine = "lm") |> fit(t2_health_exp_3m ~ treatment + age, data = x)
+```
+
+```{r}
+#| cache: true
+fit_sp <- linear_reg(engine = "lm") |>
+  fit(t2_health_exp_3m ~ treatment, data = x)
+```

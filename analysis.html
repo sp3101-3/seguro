@@ -73,7 +73,70 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>The topic is Seguro popular enrollment effect on Mexican households health expenditure. Our data is from a survey where we provide this enrollment, we want to know difference in expenditure between enrolled and non enrolled. One weakness could be that the fact the survey is in poorer region means there could be inherent different causal effect of Seguro popular on their expenditures.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 27,569 × 8
+     age sex    education treatment health_exp_3m t2_health_exp_3m health_exp_1m
+   &lt;int&gt; &lt;chr&gt;  &lt;chr&gt;         &lt;dbl&gt;         &lt;dbl&gt;            &lt;dbl&gt;         &lt;dbl&gt;
+ 1    30 male   primary           1             0               60          4000
+ 2    53 male   secondary         1          1060               75           900
+ 3    26 female primary           1          2050              900             0
+ 4    52 male   primary           1             0                0           400
+ 5    73 male   preschool         1         12300            13050           600
+ 6    56 male   primary           1          5700             3200          2000
+ 7    61 female techinic…         1          2300             3200           350
+ 8    59 female primary           1          1450             2700             0
+ 9    46 female primary           1            50                0             0
+10    30 male   secondary         1           321              325           646
+# ℹ 27,559 more rows
+# ℹ 1 more variable: t2_health_exp_1m &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 5
+  treatment t2_health_exp_3m   age sex    education
+  &lt;fct&gt;                &lt;dbl&gt; &lt;int&gt; &lt;chr&gt;  &lt;chr&gt;    
+1 Enrolled                60    30 male   primary  
+2 Enrolled                75    53 male   secondary
+3 Enrolled               900    26 female primary  
+4 Enrolled                 0    52 male   primary  
+5 Enrolled             13050    73 male   preschool
+6 Enrolled              3200    56 male   primary  </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="analysis_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  treatment        n
+  &lt;fct&gt;        &lt;int&gt;
+1 Not enrolled 13698
+2 Enrolled     13871</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>parsnip model object
 
+
+Call:
+stats::lm(formula = t2_health_exp_3m ~ treatment + age, data = data)
+
+Coefficients:
+      (Intercept)  treatmentEnrolled                age  
+           733.79             -63.46               1.43  </code></pre>
+</div>
+</div>
 
 </main>
 <!-- /main column -->
